@@ -1,0 +1,78 @@
+/* ─── index.css ────────────────────────────────────────────────────────────── */
+/* Import this in your main.jsx / index.js                                      */
+
+/* ── Light mode (default) ─────────────────────────────────────────────────── */
+:root {
+  --bg:          #f8fafc;
+  --text:        #0f172a;
+  --text-muted:  #64748b;
+  --border:      #e2e8f0;
+  --card-bg:     #ffffff;
+  --sidebar-bg:  #0f172a;
+  --sidebar-border: #1e293b;
+  --input-bg:    #ffffff;
+
+  /* stat card tints */
+  --card-blue:   #dbeafe;
+  --card-red:    #fee2e2;
+  --card-green:  #dcfce7;
+  --card-purple: #ede9fe;
+}
+
+/* ── Dark mode ────────────────────────────────────────────────────────────── */
+:root[data-theme="dark"] {
+  --bg:          #0f172a;
+  --text:        #e2e8f0;
+  --text-muted:  #94a3b8;
+  --border:      #1e293b;
+  --card-bg:     #1e293b;
+  --sidebar-bg:  #020617;
+  --sidebar-border: #0f172a;
+  --input-bg:    #0f172a;
+
+  --card-blue:   #1e3a5f;
+  --card-red:    #3f1212;
+  --card-green:  #14281a;
+  --card-purple: #1e1040;
+}
+
+/* ── System preference (applied by JS when theme = 'system') ──────────────── */
+@media (prefers-color-scheme: dark) {
+  :root[data-theme="system"] {
+    --bg:          #0f172a;
+    --text:        #e2e8f0;
+    --text-muted:  #94a3b8;
+    --border:      #1e293b;
+    --card-bg:     #1e293b;
+    --sidebar-bg:  #020617;
+    --sidebar-border: #0f172a;
+    --input-bg:    #0f172a;
+    --card-blue:   #1e3a5f;
+    --card-red:    #3f1212;
+    --card-green:  #14281a;
+    --card-purple: #1e1040;
+  }
+}
+
+/* ── Base resets ──────────────────────────────────────────────────────────── */
+*, *::before, *::after { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--text);
+  font-family: Inter, Arial, sans-serif;
+  transition: background 0.2s, color 0.2s;
+}
+
+/* ── Form element dark-mode fixes ─────────────────────────────────────────── */
+input[type="date"],
+input[type="number"],
+select {
+  color-scheme: inherit;
+}
+
+/* ── Scrollbar ────────────────────────────────────────────────────────────── */
+::-webkit-scrollbar { width: 6px; }
+::-webkit-scrollbar-track { background: transparent; }
+::-webkit-scrollbar-thumb { background: var(--border); border-radius: 3px; }
